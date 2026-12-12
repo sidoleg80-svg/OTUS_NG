@@ -83,10 +83,10 @@
 
 1. Отобразим конфигурацию коммутатора:
 
- S1#show run
+S1#show run
 Building configuration...
 
-Current configuration : 1353 bytes
+Current configuration : 1317 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -108,10 +108,6 @@ spanning-tree extend system-id
 !
 interface FastEthernet0/1
 !
-interface FastEthernet0/2
-!
-interface FastEthernet0/3
-!
 interface FastEthernet0/24
 !
 interface GigabitEthernet0/1
@@ -131,14 +127,10 @@ line con 0
  logging synchronous
  login
 !
-line vty 0
- login
-line vty 1
+line vty 0 4
  password 7 0822404F1A0A
  login
  transport input telnet
-line vty 2 4
- login
 line vty 5 15
  login
 !
@@ -154,7 +146,12 @@ Reply from 192.168.1.10: bytes=32 time=3ms TTL=128
 C:\>ping 192.168.1.2
 Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
 
-3. Проверим удаленное управление коммутатором S1:
+3. Проверим удаленное управление коммутатором S1 по telnet из командной строки:
+
+ ![](pic5.png)
+   
+
+   
 
    
 
