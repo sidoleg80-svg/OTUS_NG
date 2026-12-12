@@ -68,7 +68,11 @@
    - S1(config-line)#password class -установим пароль
    - S1(config-line)#login -включим вход по логину
 
-4. 
+4. Настроим каналы виртуального соединения для удаленного управления:
+   - S1(config)#line vty 1
+   - S1(config-line)#password class
+   - S1(config-line)#login
+
 
 
 
