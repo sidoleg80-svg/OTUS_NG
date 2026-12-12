@@ -60,7 +60,15 @@
    - banner motd #Unauthorized access is strictly prohibited. # -настроим баннер при входе
 
 2. Назначим IP-адрес интерфейсу SVI на коммутаторе:
-   - 
+   - S1(config-if)#ip address 192.168.1.100 255.255.255.0
+
+3. Ограничим доступ через порт консоли с помощью пароля:
+   - S1(config)#line con 0
+   - S1(config-line)#logging synchronous -отключает разрыв строки сообщениями коммутатора
+   - S1(config-line)#password class -установим пароль
+   - S1(config-line)#login -включим вход по логину
+
+4. 
 
 
 
