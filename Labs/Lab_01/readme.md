@@ -60,7 +60,7 @@
    - banner motd #Unauthorized access is strictly prohibited. # -настроим баннер при входе
 
 2. Назначим IP-адрес интерфейсу SVI на коммутаторе:
-   - S1(config-if)#ip address 192.168.1.100 255.255.255.0
+   - S1(config-if)#ip address 192.168.1.2 255.255.255.0
 
 3. Ограничим доступ через порт консоли с помощью пароля:
    - S1(config)#line con 0
@@ -72,6 +72,78 @@
    - S1(config)#line vty 1
    - S1(config-line)#password class
    - S1(config-line)#login
+
+5. Назначьте компьютеру IP-адрес и маску подсети в соответствии с таблицей адресации.
+
+
+### Часть 3. Проверка сетевых подключений
+
+1. Отобразим конфигурацию коммутатора:
+
+   S1#show run
+Building configuration...
+
+Current configuration : 1339 bytes
+!
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname S1
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/2
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ ip address 192.168.1.2 255.255.255.0
+ shutdown
+!
+banner motd ^C
+Unauthorized access is strictly prohibited. ^C
+!
+!
+!
+line con 0
+ password 7 0822404F1A0A
+ logging synchronous
+ login
+!
+line vty 0
+ login
+line vty 1
+ password 7 0822404F1A0A
+ login
+line vty 2 4
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+
 
 
 
