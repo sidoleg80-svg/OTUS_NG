@@ -59,9 +59,10 @@
    - enable secret class -присвоим пароль class
    - banner motd #Unauthorized access is strictly prohibited. # -настроим баннер при входе
 
-2. Назначим IP-адрес интерфейсу SVI на коммутаторе:
+2. Назначим IP-адрес интерфейсу SVI на коммутаторе и включим интерфейс VLAN1:
    - S1(config)#interface vlan1
    - S1(config-if)#ip address 192.168.1.2 255.255.255.0
+   - S1(config-if)#no shutdown 
 
 4. Ограничим доступ через порт консоли с помощью пароля:
    - S1(config)#line con 0
@@ -73,6 +74,7 @@
    - S1(config)#line vty 1
    - S1(config-line)#password class
    - S1(config-line)#login
+   - S1(config-line)#transport input telnet
 
 6. Назначьте компьютеру IP-адрес и маску подсети в соответствии с таблицей адресации.
 
@@ -81,10 +83,10 @@
 
 1. Отобразим конфигурацию коммутатора:
 
-   S1#show run
+ S1#show run
 Building configuration...
 
-Current configuration : 1339 bytes
+Current configuration : 1353 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -108,6 +110,8 @@ interface FastEthernet0/1
 !
 interface FastEthernet0/2
 !
+interface FastEthernet0/3
+!
 interface FastEthernet0/24
 !
 interface GigabitEthernet0/1
@@ -116,7 +120,6 @@ interface GigabitEthernet0/2
 !
 interface Vlan1
  ip address 192.168.1.2 255.255.255.0
- shutdown
 !
 banner motd ^C
 Unauthorized access is strictly prohibited. ^C
@@ -133,6 +136,7 @@ line vty 0
 line vty 1
  password 7 0822404F1A0A
  login
+ transport input telnet
 line vty 2 4
  login
 line vty 5 15
@@ -148,6 +152,11 @@ C:\>ping 192.168.1.10
 Reply from 192.168.1.10: bytes=32 time=3ms TTL=128
 Далее из командной строки компьютера PC-A отправим эхо-запрос на административный адрес интерфейса SVI коммутатора S1.
 C:\>ping 192.168.1.2
+Reply from 192.168.1.2: bytes=32 time<1ms TTL=255
+
+3. Проверим удаленное управление коммутатором S1:
+
+   
 
 
 
