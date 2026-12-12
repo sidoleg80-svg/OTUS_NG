@@ -52,4 +52,15 @@
 
 ### Часть 2. Настройка базовых параметров сетевых устройств
 
+1. В режиме конфигурации введём команды:
+   - no ip domain-lookup  -отключения поиска доменных имён
+   - hostname S1 -присвоим имя коммутатору
+   - service password-encryption -включим шифрование
+   - enable secret class -присвоим пароль class
+   - banner motd #Unauthorized access is strictly prohibited. # -настроим баннер при входе
+
+2. Назначим IP-адрес интерфейсу SVI на коммутаторе:
+   - 
+
+
 
