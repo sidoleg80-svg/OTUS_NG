@@ -18,16 +18,68 @@
 
 ### Часть 1. Создание и настройка сети
 
-   1. Выполним подключение к консольному порту коммутатора консольным кабелем RJ45-RS232, параметры COM порта ПК оставим по умолчанию.
+   1. Подключим сеть в соответствии с топологией.
 
    ![](pic3.png)
 
-   2. Запустим утилиту терминал, убедимся в появлении текста с описанием версий компонентов коммутатора.
+   2. Настроим узлы ПК.
    
-   3.  Войдём в привелигерованный режим EXEC
+   3.  Выполним инициализацию и перезагрузку коммутаторов.
 
-   4.  Прочитаем файл конфигурации с помощью команды show running-config
+   4.  Настроим базовые параметры каждого коммутатора:
+``` -switch2#show running-c
+Building configuration...
 
+Current configuration : 1240 bytes
+!
+version 12.2
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname switch2
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+no ip domain-lookup
+!
+!
+!
+spanning-tree mode pvst
+spanning-tree extend system-id
+!
+interface FastEthernet0/1
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+!
+interface GigabitEthernet0/2
+!
+interface Vlan1
+ ip address 192.168.1.12 255.255.255.0
+!
+banner motd ^CZahodi!^C
+!
+!
+!
+line con 0
+ password 7 0822404F1A0A
+ login
+!
+line vty 0 4
+ password 7 0822404F1A0A
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+```
  ![](pic4.png)
 
  5. Из конфигурационного файла видно, что коммутатор имеет 24 порта Fast Ethernet и 2 порта gigabit Ethernet, диапазон значений, vty-линий: 0-4 и 5-15.
