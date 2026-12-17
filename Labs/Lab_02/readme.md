@@ -101,19 +101,14 @@ end
    МАС-адрес коммутатора S2 Fast Ethernet 0/1: 00:d0:97:49:5d:01
    ```
 
+2. Просмотрим таблицу МАС-адресов до и после тестирования сетевой связи с помощью эхо-запросов: 
+   - в привилегированном режиме EXEC введём команду show mac address-table
+![](pic5.png) 
+![](pic6.png)
 
-
-
-3. 
-   - S1(config)#interface vlan1
-   - S1(config-if)#ip address 192.168.1.2 255.255.255.0
-   - S1(config-if)#no shutdown 
 
 4. 
-   - S1(config)#line con 0
-   - S1(config-line)#logging synchronous -отключает разрыв строки сообщениями коммутатора
-   - S1(config-line)#password class -установим пароль
-   - S1(config-line)#login -включим вход по логину
+   - S1(
 
 
 
